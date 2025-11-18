@@ -8,7 +8,12 @@ export enum ReportType {
   MAINTENANCE_SUMMARY = 'maintenance_summary',
   EQUIPMENT_STATUS = 'equipment_status',
   PERFORMANCE_METRICS = 'performance_metrics',
-  COST_ANALYSIS = 'cost_analysis'
+  COST_ANALYSIS = 'cost_analysis',
+  MAINTENANCE = 'maintenance',
+  EQUIPMENT = 'equipment',
+  PERFORMANCE = 'performance',
+  COMPLIANCE = 'compliance',
+  FINANCIAL = 'financial'
 }
 
 export enum ReportStatus {

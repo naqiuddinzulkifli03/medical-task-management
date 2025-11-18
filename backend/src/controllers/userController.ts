@@ -14,7 +14,8 @@ const generateToken = (userId: string) => {
   // Align with auth middleware defaults to ensure verification succeeds
   const secret = (process.env.JWT_SECRET || 'your-secret-key') as jwt.Secret;
   const expiresInEnv = process.env.JWT_EXPIRES_IN;
-  const options: jwt.SignOptions = { expiresIn: expiresInEnv ? (Number(expiresInEnv) || expiresInEnv) : '24h' };
+  const expiresInSeconds = expiresInEnv ? (Number(expiresInEnv) || 24 * 60 * 60) : 24 * 60 * 60;
+  const options: jwt.SignOptions = { expiresIn: expiresInSeconds };
   return jwt.sign({ userId }, secret, options);
 };
 

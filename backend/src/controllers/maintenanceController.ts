@@ -136,7 +136,8 @@ export const completeMaintenance = async (req: Request, res: Response) => {
     
     // Calculate next maintenance date based on frequency (in months)
     const nextDate = new Date(completionDate);
-    nextDate.setMonth(nextDate.getMonth() + (equipment.maintenanceFrequency || 6));
+    const freq = (equipment as any).maintenanceFrequency ?? 6;
+    nextDate.setMonth(nextDate.getMonth() + freq);
     equipment.nextMaintenanceDate = nextDate;
     
     equipment.maintenanceNotes = notes || equipment.maintenanceNotes;

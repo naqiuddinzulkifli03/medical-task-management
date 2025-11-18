@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import mongoose from 'mongoose';
 import { getErrorMessage } from '../utils/errors';
 import Report, { ReportType, ReportStatus } from '../models/Report';
 import Task, { TaskStatus } from '../models/Task';
@@ -70,9 +71,9 @@ export const generateReport = async (req: Request, res: Response) => {
       content,
       summary,
       metrics,
-      taskId,
-      equipmentId,
-      createdBy: (req as any).user?.id,
+      taskId: taskId ? new mongoose.Types.ObjectId(String(taskId)) : undefined,
+      equipmentId: equipmentId ? new mongoose.Types.ObjectId(String(equipmentId)) : undefined,
+      createdBy: new mongoose.Types.ObjectId(String((req as any).user?.id)),
       reportPeriod,
       tags,
       visibility,
@@ -83,7 +84,7 @@ export const generateReport = async (req: Request, res: Response) => {
 
     // Log the action
     await AuditLog.create({
-      user: req.user.id,
+      user: new mongoose.Types.ObjectId(String(req.user.id)),
       action: ActionType.REPORT_GENERATE,
       entityType: 'Report',
       entityId: report._id,

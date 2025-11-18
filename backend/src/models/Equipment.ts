@@ -49,6 +49,11 @@ const equipmentSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  // Optional maintenance frequency in months
+  maintenanceFrequency: {
+    type: Number,
+    default: 6
+  },
   status: {
     type: String,
     enum: Object.values(EquipmentStatus),

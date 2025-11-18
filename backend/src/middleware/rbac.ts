@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import mongoose from 'mongoose';
 import { UserRole } from '../models/User';
 import AuditLog, { ActionType } from '../models/AuditLog';
 
@@ -142,7 +143,7 @@ export const hasPermission = (permission: string) => {
       if (!userPermissions.includes(permission)) {
         // Log unauthorized access attempt
         await AuditLog.create({
-          user: req.user.id,
+          user: new mongoose.Types.ObjectId(String(req.user.id)),
           action: ActionType.API_ACCESS,
           entityType: 'System',
           description: `Unauthorized access attempt to ${permission}`,
@@ -164,7 +165,7 @@ export const hasPermission = (permission: string) => {
         const hasOwnership = await resourceOwnershipChecks[permission](req);
         if (!hasOwnership) {
           await AuditLog.create({
-            user: req.user.id,
+            user: new mongoose.Types.ObjectId(String(req.user.id)),
             action: ActionType.API_ACCESS,
             entityType: 'System',
             description: `Access denied - resource ownership check failed for ${permission}`,
@@ -206,7 +207,7 @@ export const hasAnyPermission = (permissions: string[]) => {
 
       if (!hasAnyPerm) {
         await AuditLog.create({
-          user: req.user.id,
+          user: new mongoose.Types.ObjectId(String(req.user.id)),
           action: ActionType.API_ACCESS,
           entityType: 'System',
           description: `Unauthorized access attempt - requires any of: ${permissions.join(', ')}`,
@@ -253,7 +254,7 @@ export const hasAllPermissions = (permissions: string[]) => {
         );
 
         await AuditLog.create({
-          user: req.user.id,
+          user: new mongoose.Types.ObjectId(String(req.user.id)),
           action: ActionType.API_ACCESS,
           entityType: 'System',
           description: `Unauthorized access attempt - missing permissions: ${missingPermissions.join(', ')}`,
@@ -291,7 +292,7 @@ export const requireRole = (roles: UserRole | UserRole[]) => {
       
       if (!allowedRoles.includes(req.user.role)) {
         await AuditLog.create({
-          user: req.user.id,
+          user: new mongoose.Types.ObjectId(String(req.user.id)),
           action: ActionType.API_ACCESS,
           entityType: 'System',
           description: `Unauthorized access attempt - role ${req.user.role} not in allowed roles: ${allowedRoles.join(', ')}`,

@@ -64,7 +64,7 @@ export const seedMinimal = async (req: Request, res: Response) => {
       lastMaintenanceDate: new Date('2025-08-10'),
       nextMaintenanceDate: new Date(Date.now() + 60 * 24 * 3600 * 1000),
       maintenanceNotes: 'Routine endoscopy check scheduled',
-      status: EquipmentStatus.FUNCTIONAL,
+      status: EquipmentStatus.OPERATIONAL,
       location: 'Endoscopy Suite',
       specifications: { hd: true }
     });
@@ -81,7 +81,7 @@ export const seedMinimal = async (req: Request, res: Response) => {
       lastMaintenanceDate: new Date('2025-07-15'),
       nextMaintenanceDate: new Date(Date.now() + 30 * 24 * 3600 * 1000),
       maintenanceNotes: 'Quarterly calibration due',
-      status: EquipmentStatus.FUNCTIONAL,
+      status: EquipmentStatus.OPERATIONAL,
       location: 'Radiology - Suite A',
       specifications: { fieldStrength: '3T' }
     });
@@ -98,7 +98,7 @@ export const seedMinimal = async (req: Request, res: Response) => {
       lastMaintenanceDate: new Date('2025-06-01'),
       nextMaintenanceDate: new Date(Date.now() + 75 * 24 * 3600 * 1000),
       maintenanceNotes: 'Full system check scheduled',
-      status: EquipmentStatus.FUNCTIONAL,
+      status: EquipmentStatus.OPERATIONAL,
       location: 'Radiology - Suite B',
       specifications: { slices: '64' }
     });
