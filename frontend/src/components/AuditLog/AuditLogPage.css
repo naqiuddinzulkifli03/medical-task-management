@@ -1,0 +1,93 @@
+/* Container */
+.audit-log-container { padding: 1.5rem; }
+.audit-title { margin-bottom: 1rem; }
+
+/* Filter bar */
+.audit-filters {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.audit-filter-input,
+.audit-filter-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #d1d5db; /* neutral border */
+  border-radius: 999px; /* pill */
+  padding: 0.5rem 0.75rem;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.audit-filter-input::placeholder { color: #9ca3af; }
+
+.audit-filter-input:focus,
+.audit-filter-select:focus {
+  border-color: #3b82f6; /* blue-500 */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Buttons */
+.audit-filter-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  background-color: #e5e7eb; /* gray-200 */
+  color: #111827; /* gray-900 */
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.05s ease;
+}
+
+.audit-filter-btn:hover { background-color: #d1d5db; }
+.audit-filter-btn:active { transform: translateY(0.5px); }
+.audit-filter-btn:focus { box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08); }
+
+/* Error */
+.audit-error { color: #dc2626; margin-bottom: 0.75rem; }
+
+/* Pagination */
+.audit-pagination {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.audit-pagination-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  background-color: #e5e7eb;
+  color: #111827;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.audit-pagination-btn:hover { background-color: #d1d5db; }
+.audit-pagination-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.audit-pagination-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.audit-pagination-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}

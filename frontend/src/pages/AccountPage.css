@@ -1,0 +1,189 @@
+/* Minimalist, centered layout */
+.account-page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f7f8;
+  padding: 24px;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 8px 0 20px;
+  color: #111827;
+}
+
+/* Card base (minimal) */
+.profile-card,
+.security-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+  transition: box-shadow 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+.profile-card:hover,
+.security-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(16,24,40,0.08);
+  border-color: #d1d5db;
+}
+
+/* Profile header */
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.avatar-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  color: #111827;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+}
+
+.profile-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.profile-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.profile-email {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+}
+
+/* Forms (minimal) */
+.profile-form,
+.password-form,
+.twofa-verify-form,
+.twofa-disable-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: #374151;
+  font-size: 13px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #111827;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(147,197,253,0.3);
+}
+
+/* Buttons */
+button.primary,
+button.secondary {
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #111827;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+button.primary:hover,
+button.secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(16,24,40,0.08);
+  border-color: #d1d5db;
+}
+
+button.primary {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+
+button.primary:hover {
+  background: #0b1220;
+  border-color: #0b1220;
+}
+
+button.secondary {
+  background: #ffffff;
+}
+
+/* Two-factor */
+.twofa {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.twofa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.badge.enabled { background: #ecfdf5; color: #065f46; border-color: #d1fae5; }
+.badge.disabled { background: #fef2f2; color: #991b1b; border-color: #fee2e2; }
+
+/* Loading */
+.loading {
+  text-align: center;
+  color: #6b7280;
+}

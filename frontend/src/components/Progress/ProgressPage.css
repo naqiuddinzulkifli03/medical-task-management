@@ -1,0 +1,159 @@
+/* Progress Page Layout */
+.progress-page {
+  padding: 24px;
+}
+
+.progress-header h2 {
+  margin: 0 0 12px 0;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.search-box, .filter-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.search-box input {
+  border: none;
+  outline: none;
+  min-width: 320px;
+}
+.filter-box select {
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 0 0 1px rgba(17,24,39,0.06);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.card-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card-title .muted {
+  color: #6b7280;
+  font-size: 12px;
+}
+.card-subtitle {
+  color: #6b7280;
+  font-size: 13px;
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.card-subtitle .dot { color: #9ca3af; }
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  /* remove default color to allow per-status overrides */
+  color: inherit;
+}
+.status-pending { background: #3b82f6; color: #ffffff; border: 1px solid #2563eb; }
+.status-approved { background: #10b981; color: #ffffff; border: 1px solid #059669; }
+.status-awaiting_parts { background: #f59e0b; color: #ffffff; border: 1px solid #d97706; }
+.status-rejected { background: #fee2e2; color: #0f172a; }
+.status-in_progress { background: #c4b5fd; color: #0f172a; }
+
+/* UI-only IER marker badge */
+.status-IER { background: #fde68a; color: #92400e; border: 1px solid #f59e0b; }
+
+.status-completed { background: #86efac; color: #0f172a; }
+.status-closed { background: #f5f5f5; color: #0f172a; }
+
+/* Timeline */
+.timeline { margin-top: 4px; }
+.timeline-list { list-style: none; margin: 0; padding: 0; }
+.timeline-item { display: grid; grid-template-columns: 16px 1fr; gap: 8px; padding: 8px 0; }
+.timeline-dot { width: 8px; height: 8px; background: #c7d2fe; border-radius: 999px; margin-top: 6px; }
+.timeline-content { display: flex; flex-direction: column; gap: 4px; }
+.timeline-header { display: flex; align-items: center; gap: 8px; }
+.timeline-time { color: #6b7280; font-size: 12px; }
+.timeline-notes { color: #374151; }
+.timeline-by { color: #9ca3af; font-size: 12px; }
+
+/* Actions */
+.btn-link {
+  background: transparent;
+  color: #2563eb;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.btn-link:hover { text-decoration: underline; }
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.btn-secondary {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-secondary:hover { background: #e0e7ff; }
+
+/* Danger variant for destructive actions */
+.btn-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-danger:hover { background: #fecaca; }
+
+/* States */
+.loading { color: #6b7280; }
+.error-text { color: #b91c1c; }
+.empty-state, .empty-history { color: #6b7280; font-size: 13px; }
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #d8e0ea;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.08), 0 0 0 1px rgba(17,24,39,0.08);
+}

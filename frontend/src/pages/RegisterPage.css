@@ -1,0 +1,84 @@
+/* Shared auth page styles for a modern, calm aesthetic */
+:root {
+  --bg-start: #0ea5e9; /* sky-500 */
+  --bg-end: #8b5cf6;   /* violet-500 */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(255, 255, 255, 0.35);
+  --text-primary: #0f172a; /* slate-900 */
+  --text-muted: #64748b;   /* slate-500 */
+  --error-bg: #fee2e2;
+  --error-text: #b91c1c;
+  --input-border: #e2e8f0;
+  --input-focus: #3b82f6;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(2, 6, 23, 0.25);
+  padding: 28px;
+}
+
+.auth-header { margin-bottom: 16px; }
+.auth-title { margin: 0 0 6px; color: var(--text-primary); font-size: 24px; font-weight: 700; }
+.auth-subtitle { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+.auth-error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #fecaca;
+}
+
+.auth-form { margin-top: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+.form-input {
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+}
+.form-input:focus { border-color: var(--input-focus); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #0ea5e9;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.05s ease, background 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 1px 0 rgba(2, 6, 23, 0.04);
+}
+.btn-primary:hover { background: #0284c7; }
+.btn-primary:active { transform: translateY(1px); background: #0891b2; box-shadow: none; }
+.btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.auth-switch {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.auth-switch a { color: #0ea5e9; text-decoration: none; font-weight: 600; }
+.auth-switch a:hover { text-decoration: underline; }

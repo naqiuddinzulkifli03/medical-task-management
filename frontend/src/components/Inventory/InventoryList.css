@@ -1,0 +1,334 @@
+.inventory-list {
+  padding: 20px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.inventory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.inventory-header h2 {
+  color: #2c3e50;
+  margin: 0;
+}
+
+.add-item-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.add-item-btn:hover {
+  background-color: #45a049;
+}
+
+.inventory-table-container {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  overflow: visible;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.inventory-table th {
+  background-color: #f8f9fa;
+  color: #495057;
+  font-weight: 600;
+}
+
+.inventory-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Base badge style for readability */
+.status-badge {
+  font-weight: 600;
+}
+
+.status-badge-green {
+  background-color: #a7f3d0; /* deeper mint */
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.status-badge-blue {
+  background-color: #bfdbfe; /* deeper blue */
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.status-badge-orange {
+  background-color: #fed7aa; /* deeper orange */
+  color: #9a3412;
+  border: 1px solid #fdba74;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-buttons button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background-color 0.3s;
+}
+
+.edit-btn {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.edit-btn:hover {
+  background-color: #bbdefb;
+}
+
+.view-btn {
+  background-color: #f5f5f5;
+  color: #616161;
+}
+
+.view-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.notice {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.notice-success {
+  background-color: #e3fcef;
+  color: #0a8a3f;
+}
+.notice-error {
+  background-color: #fdecea;
+  color: #c0392b;
+}
+
+/* Scoped modal classes to avoid collisions */
+.inv-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.inv-modal {
+  width: 520px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  overflow: hidden;
+  /* subtle lift on hover to emphasize center */
+  transition: transform 160ms ease;
+}
+.inv-modal:hover {
+  transform: translateY(-2px);
+}
+.inv-modal-header {
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.inv-modal-content {
+  padding: 12px;
+}
+.inv-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  border-top: 1px solid #e9ecef;
+}
+
+/* Modern Add Form Styles */
+.inv-modal.inv-add-modal {
+  width: 640px;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+/* Convert to Progress modal: cap height and allow scroll */
+.inv-modal.inv-convert-modal {
+  width: 640px;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+.form-field label {
+  font-size: 0.85em;
+  color: #495057;
+  margin-bottom: 4px;
+}
+.input-modern,
+.select-modern {
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  background: #fafafa;
+  min-height: 40px;
+  height: auto;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+.input-modern:focus,
+.select-modern:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25,118,210,0.15);
+  background: #fff;
+}
+.input-modern::placeholder {
+  color: #9aa0a6;
+}
+.inv-modal-actions button {
+  min-width: 96px;
+}
+
+/* Pill-shaped modal action buttons */
+.inv-modal-actions .view-btn,
+.inv-modal-actions .edit-btn,
+.inv-modal-header .view-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  outline: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  line-height: 1.2;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keep existing color schemes but improve hover/focus */
+.inv-modal-actions .view-btn,
+.inv-modal-header .view-btn {
+  background-color: #f5f5f5;
+  color: #616161;
+}
+.inv-modal-actions .view-btn:hover,
+.inv-modal-header .view-btn:hover {
+  background-color: #e0e0e0;
+}
+.inv-modal-actions .view-btn:focus,
+.inv-modal-header .view-btn:focus,
+.inv-modal-actions .edit-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(25,118,210,0.15);
+}
+
+.inv-modal-actions .edit-btn {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+.inv-modal-actions .edit-btn:hover {
+  background-color: #bbdefb;
+}
+
+/* Filters row pill styling */
+.inventory-filters {
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.inventory-filters .filter-input {
+  flex: 1;
+  border: 1px solid #dfe3e8;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #fafafa;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  height: 40px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+}
+.inventory-filters .filter-input::placeholder {
+  color: #9aa0a6;
+}
+.inventory-filters .filter-input:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25,118,210,0.15);
+  background: #fff;
+}
+
+.inventory-filters .filter-select {
+  border: 1px solid #dfe3e8;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #fafafa;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  height: 40px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+}
+.inventory-filters .filter-select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25,118,210,0.15);
+  background: #fff;
+}
+
+.inventory-filters .filter-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background-color: #f5f5f5;
+  color: #616161;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.inventory-filters .filter-btn:hover {
+  transform: translateY(-1px);
+  background-color: #e0e0e0;
+}
+/* Slightly reduce input height compared to selects */
+.input-modern {
+  min-height: 36px;
+}

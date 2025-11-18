@@ -1,0 +1,248 @@
+.technician-workflow {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.technician-workflow h1 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.request-details {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.request-details h2 {
+  color: #90c74a;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-weight: bold;
+  color: #7f8c8d;
+  margin-bottom: 5px;
+}
+
+.value {
+  font-size: 1.1em;
+}
+
+.urgency-normal {
+  color: #2ecc71;
+}
+
+.urgency-urgent {
+  color: #f39c12;
+}
+
+.urgency-critical {
+  color: #e74c3c;
+}
+
+.status-pending {
+  color: #95a5a6;
+}
+
+.status-approved {
+  color: #90c74a;
+}
+
+.status-rejected {
+  color: #e74c3c;
+}
+
+.status-in_progress {
+  color: #f39c12;
+}
+
+.status-awaiting_parts {
+  color: #9b59b6;
+}
+
+.status-completed {
+  color: #2ecc71;
+}
+
+.status-closed {
+  color: #34495e;
+}
+
+.problem-description, .admin-notes {
+  margin-top: 20px;
+}
+
+.problem-description h3, .admin-notes h3 {
+  color: #90c74a;
+  margin-bottom: 10px;
+}
+
+.workflow-form {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.workflow-form h2 {
+  color: #90c74a;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.status-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-button {
+  padding: 10px 20px;
+  border: 2px solid #ddd;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.status-button.active {
+  border-color: #90c74a;
+  background-color: #90c74a;
+  color: white;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.cancel-button, .submit-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.cancel-button {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.submit-button {
+  background-color: #90c74a;
+  color: white;
+}
+
+.submit-button:hover {
+  background-color: #6fa83c;
+}
+
+.cancel-button:hover {
+  background-color: #d0d0d0;
+}
+
+.cancel-button:disabled, .submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+}
+
+.error {
+  color: #e74c3c;
+}
+
+/* IER header & pill-shaped button */
+.ier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ier-header label {
+  margin: 0;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.view-ier-button {
+  appearance: none;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 9999px; /* pill shape */
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%); /* blue → green */
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+}
+
+.view-ier-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(16, 185, 129, 0.35);
+  filter: brightness(1.05);
+}
+
+.view-ier-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.view-ier-button:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  box-shadow: none;
+  cursor: not-allowed;
+}

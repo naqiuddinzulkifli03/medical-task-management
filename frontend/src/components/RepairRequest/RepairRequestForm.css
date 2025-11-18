@@ -1,0 +1,384 @@
+:root {
+  --primary-color: #90c74a;
+  --primary-dark: #6fa83c;
+  --text-dark: #2c3e50;
+  --text-light: #666;
+  --background-light: #f8f9fa;
+  --border-color: #e2e8f0;
+  --danger-color: #e74c3c;
+  --warning-color: #e67e22;
+  --success-color: #2ecc71;
+}
+
+.repair-request-container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.repair-request-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+}
+
+.repair-request-card h1 {
+  margin: 0 0 2rem 0;
+  color: var(--text-dark);
+  font-size: 1.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.form-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: var(--background-light);
+  border-radius: 8px;
+}
+
+.form-section:last-child {
+  margin-bottom: 0;
+}
+
+.form-section h2 {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-dark);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-row:last-child {
+  margin-bottom: 0;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+label i {
+  color: var(--primary-color);
+  font-size: 1rem;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  transition: all 0.2s;
+  background-color: white;
+}
+
+input[type="text"]::placeholder,
+input[type="tel"]::placeholder,
+input[type="email"]::placeholder,
+textarea::placeholder {
+  color: #a0aec0;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="email"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Responsive and accessibility improvements */
+.repair-request-container {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  max-width: min(100%, 900px);
+}
+
+.repair-request-card {
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+.repair-request-card h1 {
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+}
+
+.equipment-type-option,
+.urgency-option {
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+/* Accessible focus for keyboard navigation */
+input[type="text"]:focus-visible,
+input[type="tel"]:focus-visible,
+input[type="email"]:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.urgency-option:focus-visible,
+.equipment-type-option:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.equipment-type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.equipment-type-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.equipment-type-option:hover {
+  border-color: var(--primary-color);
+  background-color: white;
+  transform: translateY(-2px);
+}
+
+.equipment-type-option.selected {
+  border-color: var(--primary-color);
+  background-color: rgba(52, 152, 219, 0.05);
+}
+
+.equipment-type-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+
+.equipment-icon {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.equipment-label {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+.urgency-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.urgency-option {
+  position: relative;
+  display: flex;
+  padding: 1rem;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.urgency-option:hover {
+  border-color: rgb(var(--urgency-color));
+  transform: translateX(4px);
+}
+
+.urgency-option.selected {
+  border-color: rgb(var(--urgency-color));
+  background-color: rgba(var(--urgency-color), 0.05);
+}
+
+.urgency-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+
+.urgency-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.urgency-label {
+  font-weight: 600;
+  color: rgb(var(--urgency-color));
+}
+
+.urgency-description {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+  filter: brightness(0.97);
+}
+
+.btn-secondary {
+  background-color: white;
+  color: var(--text-light);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--background-light);
+  color: var(--text-dark);
+  border-color: var(--text-light);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .repair-request-container {
+    padding: 1rem;
+  }
+
+  .repair-request-card {
+    padding: 1.5rem;
+  }
+
+  .form-section {
+    padding: 1rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .equipment-type-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  .equipment-type-grid {
+    grid-template-columns: 1fr;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  textarea,
+  select {
+    font-size: 1rem;
+  }
+
+  label {
+    font-size: 0.95rem;
+  }
+}
+
+/* Reduce motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .equipment-type-option:hover,
+  .urgency-option:hover,
+  .btn-primary:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
+.pill-input {
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  height: auto;
+  min-height: 40px;
+  box-sizing: border-box;
+  line-height: 1.4;
+  font-size: 1rem;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.pill-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(144, 199, 74, 0.15);
+}
